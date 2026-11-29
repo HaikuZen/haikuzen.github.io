@@ -23,12 +23,11 @@ window.APPS = [
     tags: ["JavaScript", "Education", "Graphics"]
   },
 
-  // Example of an application published from another repository:
-  // {
-  //   name: "Immersive Track View",
-  //   description: "Load a GPX track and travel it on a 3D map.",
-  //   url: "/ImmersiveTrackView/",
-  //   repo: "HaikuZen/ImmersiveTrackView",
-  //   tags: ["WebGPU", "Maps"]
-  // },
+  {
+    name: "Immersive Track View",
+    description: "Load a GPX track and travel it on a 3D map, from a bird's-eye view down to street level.",
+    url: "/ImmersiveTrackView/",
+    repo: "HaikuZen/ImmersiveTrackView",
+    tags: ["WebGPU", "Maps", "GPX"]
+  },
 ];
