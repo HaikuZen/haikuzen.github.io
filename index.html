@@ -1,148 +1,130 @@
 <!DOCTYPE html>
-<title data-l10n-id="title">Logo Interpreter</title>
+<html lang="en">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HaikuZen Apps</title>
+<meta name="description" content="Web applications from HaikuZen's GitHub repositories.">
+<link rel="icon" href="favicon.ico">
+<script>
+  // Old links pointed Logo programs at the site root (/?program or /#program).
+  // Send them on to the Logo interpreter's new home.
+  if (location.search || location.hash) {
+    location.replace("logo/" + location.search + location.hash);
+  }
+</script>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --border: #e2e0db;
+    --accent: #2f6f5e;
+    --accent-text: #ffffff;
+    --tag-bg: #ecebe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1e2020;
+      --text: #ececea;
+      --muted: #a3a6a6;
+      --border: #303333;
+      --accent: #6cc2a8;
+      --accent-text: #0e1a16;
+      --tag-bg: #2a2d2d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 56px 0 32px; }
+  header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); max-width: 40em; }
+  a { color: var(--accent); }
 
-<meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=0, width=device-width">
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 0; margin: 0; list-style: none;
+  }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  .card p { margin: 0 0 14px; color: var(--muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .tags li { background: var(--tag-bg); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; color: var(--muted); }
+  .actions { display: flex; gap: 12px; align-items: center; }
+  .open {
+    background: var(--accent); color: var(--accent-text);
+    text-decoration: none; font-weight: 600;
+    padding: 8px 16px; border-radius: 8px;
+  }
+  .open:hover { filter: brightness(1.08); }
+  .source { font-size: 0.9rem; }
 
-<link rel="alternate" type="application/atom+xml" href="https://github.com/inexorabletash/jslogo/commits/master.atom">
-<link rel="shortcut icon" href="favicon.ico">
+  footer { padding: 48px 0; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>HaikuZen Apps</h1>
+    <p>Web applications from my GitHub repositories. Open one to run it in your browser.</p>
+  </header>
 
-<script src="https://cdn.rawgit.com/inexorabletash/polyfill/v0.1.29/polyfill.min.js"></script>
+  <main class="wrap">
+    <ul class="grid" id="apps"></ul>
+    <noscript><p><a href="logo/">Logo Interpreter</a></p></noscript>
+  </main>
 
-<!-- CodeMirror, add-ons, and Logo-specific highlighting -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/addon/runmode/runmode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/addon/edit/closebrackets.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/addon/edit/matchbrackets.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/addon/display/placeholder.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.33.0/codemirror.css">
-<script src="cm/logo.js"></script>
+  <footer class="wrap">
+    <a href="https://github.com/HaikuZen">github.com/HaikuZen</a>
+  </footer>
 
-<link rel="stylesheet" href="cm/logo.css">
+<script src="apps.js"></script>
+<script>
+  (function () {
+    var list = document.getElementById("apps");
 
-<link rel="stylesheet" href="index.css">
+    function el(tag, attrs, text) {
+      var node = document.createElement(tag);
+      for (var k in attrs) node.setAttribute(k, attrs[k]);
+      if (text) node.textContent = text;
+      return node;
+    }
 
-<body class="single">
+    (window.APPS || []).forEach(function (app) {
+      var card = el("li", { "class": "card" });
+      card.appendChild(el("h2", {}, app.name));
+      card.appendChild(el("p", {}, app.description || ""));
 
-<div id="topbar" class="panel">
-  <h1 data-l10n-id="tl-title">Logo Interpreter</h1>
-  <p id="topbar-links">
-    <a data-l10n-id="tl-tests" target="_blank" href="tests.html?noglobals">Tests</a>
-    | <a data-l10n-id="tl-source" target="_blank" href="https://github.com/inexorabletash/jslogo">Source</a>
-    | <a title="Collaborate with TogetherJS" href="#" data-l10n-id="start-togetherjs" onclick="TogetherJS(); return false">Collaborate</a>
-    | <select id="select-lang"></select>
-  </p>
-  <p id="topbar-altlinks">
-    <a target="_blank" href="language.html" data-l10n-id="tl-reference">Reference</a>
-  </p>
-</div>
+      if (app.tags && app.tags.length) {
+        var tags = el("ul", { "class": "tags" });
+        app.tags.forEach(function (t) { tags.appendChild(el("li", {}, t)); });
+        card.appendChild(tags);
+      }
 
-<div id="display-panel" class="panel">
-  <div id="display">
-    <div class="inner">
-      <canvas id="sandbox" width="450" height="250">
-        <span data-l10n-id="no-canvas">Your browser does not support the canvas element - sorry!</span>
-      </canvas>
-      <canvas id="turtle" width="450" height="250"></canvas>
-      <div id="overlay"></div>
-      <div id="error"></div>
-    </div>
-  </div>
-</div>
-
-<div id="input-panel" class="panel">
-  <!-- TODO: Make this a button or anchor -->
-  <div id="run"><div data-l10n-id="ip-button-run" class="label">Run</div></div>
-  <div id="stop"><div data-l10n-id="ip-button-stop" class="label">Stop</div></div>
-  <div id="clear"><div data-l10n-id="ip-button-clear" class="label">Clear</div></div>
-  <div id="input">
-    <div class="inner">
-      <div id="toggle">
-        <span id="expand-label">&#x2197;</span>
-        <span id="collapse-label">&#x2199;</span>
-      </div>
-      <textarea rows="1" cols="80" placeholder="Type your code here..." data-l10n-id="logo-ta-single-line" id="logo-ta-single-line"></textarea>
-      <textarea rows="20" cols="80" placeholder="Type your code here..." data-l10n-id="logo-ta-multi-line" id="logo-ta-multi-line"></textarea>
-    </div>
-  </div>
-</div>
-
-<div id="sidebar-header" class="panel">
-  <ul>
-    <li><a data-l10n-id="sb-link-reference" id="sb-link-reference" href="#">Reference</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-reference">the Logo language</span></span>
-    <li><a data-l10n-id="sb-link-library" id="sb-link-library" href="#">Library</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-library">your procedures</span></span>
-    <li><a data-l10n-id="sb-link-history" id="sb-link-history" href="#">History</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-history">everything you've done here</span></span>
-    <li><a data-l10n-id="sb-link-examples" id="sb-link-examples" href="#">Examples</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-examples">fun things to try out</span></span>
-    <li><a data-l10n-id="sb-link-extras" id="sb-link-extras" href="#">Extras</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-extras">helpful utilities</span></span>
-    <li><a data-l10n-id="sb-link-links" id="sb-link-links" href="#">Links</a>
-      <span class="linkdesc">&ndash; <span data-l10n-id="sb-link-text-links">other Logo resources</span></span>
-  </ul>
-</div>
-
-<div id="sidebar" class="panel examples">
-  <iframe frameBorder="0" allowtransparency="true" src="language.html" class="choice" id="reference"></iframe>
-  <div class="choice snippets" id="examples"></div>
-  <div class="choice" id="history">
-    <div style="text-align: center; padding: 5px">
-      <a id="clearhistory" href="#" data-l10n-id="extras-clear-history">Clear History</a>
-    </div>
-    <div class="snippets"></div>
-    <div class="placeholder" data-l10n-id="history-placeholder"y>
-      Commands you enter will appear here so you can find, modify, and re-run them.
-    </div>
-  </div>
-  <div class="choice" id="library">
-    <div style="text-align: center; padding: 5px">
-      <a id="clearlibrary" href="#" data-l10n-id="extras-clear-library">Clear Library</a>
-    </div>
-    <div class="snippets"></div>
-  </div>
-  <div class="choice" id="links" dir="ltr">
-
-    <ul>
-      <li><a target="_blank" href="https://en.wikipedia.org/wiki/Logo_(programming_language)">Logo</a> according to Wikipedia
-      <li><a target="_blank" href="https://utdallas.edu/~veerasam/logo/">UT Dallas LOGO Workshop</a> - fun examples to try
-      <li>Other Web-based Logos:
-        <ul>
-          <li><a target="_blank" href="http://logo.twentygototen.org/_REo_2F2">papert - logo in your browser</a>
-          <li><a target="_blank" href="https://github.com/drj11/curlylogo" data-old-href="http://www.amberfrog.com/logo/">Curly Logo</a> (uses SVG).
-          <li><a target="_blank" href="https://blog.heroku.com/archives/2011/4/1/announcing_heroku_for_logo">Heroku for Logo</a> - based on Logo; launched April 1st, 2011
-          <li><a target="_blank" href="https://turtleacademy.com/">Turtle Academy</a> - The easy way to learn programming
-        </ul>
-      <li><a target="_blank" href="http://el.media.mit.edu/logo-foundation/">The Logo Foundation</a> with links to learning resources and software
-      <li><a target="_blank" href="https://www.cs.berkeley.edu/~bh/logo.html">Berkeley Logo (UCBLogo)</a> is a well respected freeware interpreter
-      <li><a target="_blank" href="http://blog.ianbicking.org/2007/10/19/logo/">Ian Bicking on Logo</a>
-      <li><a target="_blank" href="http://pylogo.sourceforge.net/">PyLogo</a> is a sweet interpreter in Python
-      <li><a target="_blank" href="http://www.bfoit.org/itp/itp.html">Introduction to Computer Programming</a> using Logo
-      <li><a target="_blank" href="http://groups.yahoo.com/group/LogoForum/">LogoForum</a> - a group for Logo programming discussions
-      </ul>
-      <p style="margin-top: 2em;">
-        By <a href="mailto:inexorabletash@gmail.com">Joshua Bell</a> and other
-        <a target="_blank" href="https://github.com/inexorabletash/jslogo/graphs/contributors">contributors</a>.
-      </p>
-      <p style="margin-top: 2em;">
-        Syntax Highlighting by <a target="_blank" href="https://codemirror.net">CodeMirror</a>.
-      </p>
-  </div>
-  <div class="choice" id="extras">
-    <ul>
-      <li><a data-l10n-id="extras-download-library" id="savelibrary" href="#">Download Library</a></li>
-      <li><a data-l10n-id="extras-download-drawing" id="screenshot" href="#">Download Drawing</a></li>
-    </ul>
-  </div>
-</div>
-
-<script src="floodfill.js"></script>
-<script src="logo.js"></script>
-<script src="turtle.js"></script>
-<script src="dialog.js"></script>
-<script src="index.js"></script>
-<!-- TogetherJS Collaboration -->
-<script src="https://togetherjs.com/togetherjs-min.js"></script>
-
+      var actions = el("div", { "class": "actions" });
+      actions.appendChild(el("a", { "class": "open", href: app.url }, "Open"));
+      if (app.repo) {
+        actions.appendChild(el("a", { "class": "source", href: "https://github.com/" + app.repo }, "Source"));
+      }
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+  })();
+</script>
 </body>
+</html>

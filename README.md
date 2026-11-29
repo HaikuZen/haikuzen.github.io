@@ -1,38 +1,29 @@
-jslogo - Logo in JavaScript
-===========================
+# haikuzen.github.io
 
-This is hosted at https://inexorabletash.github.io/jslogo/ for playing with live.
+My GitHub Pages site: a home page listing web applications from my repositories.
 
-[Language Reference](https://htmlpreview.github.com/?https://github.com/inexorabletash/jslogo/blob/master/language.html) -
-this attempts to implement a subset of [UCBLogo](https://www.cs.berkeley.edu/~bh/v2ch14/manual.html)
-defined in in *Brian Harvey's Computer Science Logo Style*
+Live at https://haikuzen.github.io/
 
-Logo Examples
--------------
-    to star repeat 5 [ fd 100 rt 144 ] end
-    star
-    to square :length repeat 4 [ fd :length rt 90 ] end
-    repeat 36 [ square 50 rt 10 ]
-    to randomcolor setcolor pick [ red orange yellow green blue violet ] end
-    repeat 36 [ randomcolor square random 200 rt 10 ]
-    window pu repeat 72 [ setlabelheight repcount fd repcount * 2.5 label "Logo bk repcount * 2.5 rt 10 ]
+## Layout
 
-Logo Links
-----------
-* [Logo](https://en.wikipedia.org/wiki/Logo_%28programming_language%29) on Wikipedia
-* Other Logo implementations that run in a Web browser:
-  * [papert - logo in your browser](http://logo.twentygototen.org/) ([source code](https://code.google.com/p/papert/))
-  * [Curly Logo](https://github.com/drj11/curlylogo)
-* [The Logo Foundation](http://el.media.mit.edu/logo-foundation/)
-* [Berkeley Logo (UCBLogo)](https://www.cs.berkeley.edu/~bh/logo.html)
-* [The Logo Tree Project](http://elica.net/download/papers/LogoTreeProject.pdf)
-* [Ian Bicking on Logo](http://blog.ianbicking.org/2007/10/19/logo/)
-* [PyLogo](http://pylogo.sourceforge.net/)
-* [Introduction to Computer Programming](http://www.bfoit.org/itp/itp.html)
+```
+index.html   home page (renders the list in apps.js)
+apps.js      the list of applications
+favicon.ico
+logo/        Logo Interpreter (from HaikuZen/jslogo)
+```
 
-To Do
------
-* Document deviations from UCB Logo standard
-* Make these examples all work: [Logo 15-word challenge](http://www.mathcats.com/gallery/15wordcontest.html)
-* Tail-call optimization
-* Make execution async so you can watch the turtle move
+## Adding an application
+
+Add an entry to `window.APPS` in `apps.js`. Its `url` can point to either:
+
+1. **A folder in this repository.** Copy the app's built files into a new
+   folder (e.g. `myapp/`) and set `url: "myapp/"`. Use relative paths
+   inside the app so it works from a subfolder.
+2. **Another repository's own Pages site.** Enable GitHub Pages on that repository
+   (Settings → Pages). GitHub then serves it at
+   `https://haikuzen.github.io/<RepoName>/`, so set `url: "/<RepoName>/"`.
+   The app stays in its own repository. Don't also create a folder here
+   with the same name.
+
+Old links to Logo programs (`/?program` or `/#program`) are redirected to `logo/`.
