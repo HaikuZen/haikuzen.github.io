@@ -30,4 +30,11 @@ window.APPS = [
     repo: "HaikuZen/ImmersiveTrackView",
     tags: ["WebGPU", "Maps", "GPX"]
   },
+  {
+    name: "svg2gcode",
+    description: "Convert vector graphics to g-code for pen plotters, laser engravers and other CNC machines. This build can fit a drawing to an area and check that it stays on the machine's bed.",
+    url: "/svg2gcode/",
+    repo: "HaikuZen/svg2gcode/tree/feature/fit-to-area-and-bed-check",
+    tags: ["Rust", "WebAssembly", "CNC"]
+  },
 ];
